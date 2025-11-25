@@ -225,8 +225,8 @@ def calculate_automated_metrics(generated_output: Any, reference_answer: str, ta
     metrics['length_ratio'] = gen_len / ref_len if ref_len > 0 else 0
     
     # 2. Word overlap (simple precision/recall)
-    gen_words = set(re.findall(r'\w+', generated_str))
-    ref_words = set(re.findall(r'\w+', reference_str))
+    gen_words = set(generated_str.lower().split())
+    ref_words = set(reference_str.lower().split())
     
     overlap = gen_words.intersection(ref_words)
     metrics['word_precision'] = len(overlap) / len(gen_words) if gen_words else 0
