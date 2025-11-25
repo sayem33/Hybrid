@@ -59,7 +59,7 @@ if user_input and pdf_content and not st.session_state.response_generated:
 
     try:
         # Call OpenAI API with the fine-tuned model
-        fine_tuned_model = os.getenv("FINE_TUNED_MODEL_ID", "gpt-4o-mini")
+        fine_tuned_model = os.getenv("FINE_TUNED_MODEL_ID", "gpt-4o")
         response = openai.ChatCompletion.create(
             model=fine_tuned_model,
             messages=[
