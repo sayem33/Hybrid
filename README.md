@@ -1,10 +1,10 @@
 # LLM-Powered Online Teaching Assistant for Requirements Engineering (RE) Course (APUOPE-RE)
 
-## 📚 Overview
+## Overview
 
 This project implements an intelligent teaching assistant system for Requirements Engineering courses, featuring a comprehensive comparison of five different LLM architectures. The system provides educational content generation, quiz creation, conceptual examples, and assignment support through a web-based interface built with Streamlit.
 
-## 🔧 Hybrid Architecture Implementation Details
+## Hybrid Architecture Implementation Details
 
 The **Hybrid Architecture** represents the core innovation of this project, combining the strengths of Retrieval-Augmented Generation (RAG) with fine-tuned Large Language Models. This section details the specific code changes and implementation approach.
 
@@ -185,7 +185,7 @@ The system evaluates and compares five distinct LLM architectures for educationa
   - PDF content chunking and storage
 - **Strengths**: Grounded in actual course materials, reduces hallucinations
 
-### 3. **Hybrid Architecture** ⭐
+### 3. **Hybrid Architecture**
 - **Approach**: Combines RAG retrieval with a fine-tuned LLM specialized for educational content
 - **Implementation**:
   - Retrieves relevant context using RAG
@@ -206,7 +206,7 @@ The system evaluates and compares five distinct LLM architectures for educationa
 - **Implementation**: Multiple agents handling different aspects (content generation, quality control, formatting)
 - **Strengths**: Specialization, quality assurance through collaboration
 
-## 📊 Scoring and Evaluation Methodology
+## Scoring and Evaluation Methodology
 
 ### Overall Score Calculation
 
@@ -332,7 +332,7 @@ Final_Rank = Average(LLM_Overall_Scores) across all 90 test cases
 - Confidence intervals for score reliability
 - Task-type specific performance analysis
 
-## 🧪 Test Dataset (90 Test Cases)
+## Test Dataset (90 Test Cases)
 
 The evaluation uses a comprehensive benchmark dataset covering 10 lecture slides with diverse educational tasks:
 
@@ -382,7 +382,7 @@ Each test case includes:
 }
 ```
 
-## 🚀 Quick Start
+## Quick Start
 
 ### Prerequisites
 - Python 3.8+
@@ -429,7 +429,7 @@ chmod +x run.sh
 python run_tests.py
 ```
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 ├── app.py                      # Main Streamlit application
@@ -466,7 +466,7 @@ python run_tests.py
 └── requirements.txt          # Python dependencies
 ```
 
-## 🔧 Key Features
+## Key Features
 
 ### For Students
 - **Interactive Learning**: Access course materials and conceptual examples
@@ -487,7 +487,7 @@ python run_tests.py
 - **Automated Metrics**: ROUGE, METEOR, BERTScore integration
 - **Extensible Design**: Easy to add new architectures
 
-## 📈 Results Summary
+## Results Summary
 
 Based on the 90-test benchmark evaluation:
 
