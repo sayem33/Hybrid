@@ -79,7 +79,7 @@ def rag_generate(prompt, pdf_path, pdf_content, model="gpt-4o"):
     )
     return response["choices"][0]["message"]["content"]
 
-def rag_generate_quiz(pdf_path, pdf_content, difficulty):
+def rag_generate_quiz(pdf_path, pdf_content, difficulty, model="gpt-4o"):
     """Generate quiz using RAG approach."""
     vector_store = create_vector_store(pdf_path, pdf_content)
     
@@ -110,7 +110,7 @@ def rag_generate_quiz(pdf_path, pdf_content, difficulty):
     """
     
     response = openai.ChatCompletion.create(
-        model="gpt-4",
+        model=model,
         messages=[{"role": "system", "content": prompt}]
     )
     return response['choices'][0]['message']['content']

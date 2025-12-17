@@ -497,15 +497,33 @@ def architecture_comparison() -> None:
             st.markdown("</div>", unsafe_allow_html=True)
 
             with st.expander("📊 Detailed Metrics", expanded=False):
+                # Automated metrics
                 auto_metrics = test_result.get("automated_metrics") or {}
                 if auto_metrics:
+                    st.write("**Basic Metrics:**")
                     for metric, value in auto_metrics.items():
                         if isinstance(value, (int, float)):
-                            st.write(f"**{metric.replace('_', ' ').title()}:** {float(value):.2f}")
+                            st.write(f"  • {metric.replace('_', ' ').title()}: {float(value):.3f}")
                         else:
-                            st.write(f"**{metric.replace('_', ' ').title()}:** {value}")
-                else:
-                    st.write("No automated metrics available.")
+                            st.write(f"  • {metric.replace('_', ' ').title()}: {value}")
+                
+                # Advanced metrics (ROUGE, METEOR, BERTScore)
+                adv_metrics = test_result.get("advanced_metrics") or {}
+                if adv_metrics:
+                    st.write("**Advanced Metrics:**")
+                    if 'rouge1_f1' in adv_metrics:
+                        st.write(f"  • ROUGE-1 F1: {float(adv_metrics['rouge1_f1']):.3f}")
+                    if 'rouge2_f1' in adv_metrics:
+                        st.write(f"  • ROUGE-2 F1: {float(adv_metrics['rouge2_f1']):.3f}")
+                    if 'rougeL_f1' in adv_metrics:
+                        st.write(f"  • ROUGE-L F1: {float(adv_metrics['rougeL_f1']):.3f}")
+                    if 'meteor' in adv_metrics:
+                        st.write(f"  • METEOR: {float(adv_metrics['meteor']):.3f}")
+                    if 'bertscore_f1' in adv_metrics:
+                        st.write(f"  • BERTScore F1: {float(adv_metrics['bertscore_f1']):.3f}")
+                
+                if not auto_metrics and not adv_metrics:
+                    st.write("No metrics available.")
 
                 if latency := test_result.get("latency_seconds"):
                     st.write(f"**Latency:** {float(latency):.2f}s")

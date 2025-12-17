@@ -16,12 +16,32 @@ def calculate_semantic_similarity(course_material, generated_content):
         print(f"Error calculating semantic similarity: {e}")
         return None
 
-import spacy
+# Lazy import of spacy to avoid PyTorch DLL loading issues at startup
+_nlp = None
 
-nlp = spacy.load("en_core_web_sm")
+def _get_nlp():
+    """Lazy load spacy model only when needed."""
+    global _nlp
+    if _nlp is None:
+        try:
+            import spacy
+            _nlp = spacy.load("en_core_web_sm")
+        except Exception as e:
+            print(f"Warning: Could not load spacy model: {e}")
+            # Return None to indicate spacy is not available
+            return None
+    return _nlp
 
 def extract_keywords(text):
     """Extract keywords from a given text using spaCy."""
+    nlp = _get_nlp()
+    if nlp is None:
+        # Fallback: simple keyword extraction without spacy
+        import re
+        words = re.findall(r'\b[a-zA-Z]+\b', text.lower())
+        # Filter out common stop words (basic list)
+        stop_words = {'the', 'a', 'an', 'and', 'or', 'but', 'in', 'on', 'at', 'to', 'for', 'of', 'with', 'by', 'is', 'are', 'was', 'were', 'be', 'been', 'being', 'have', 'has', 'had', 'do', 'does', 'did', 'will', 'would', 'should', 'could', 'may', 'might', 'must', 'can', 'this', 'that', 'these', 'those', 'i', 'you', 'he', 'she', 'it', 'we', 'they', 'what', 'which', 'who', 'when', 'where', 'why', 'how'}
+        return {word for word in words if word not in stop_words and len(word) > 2}
     doc = nlp(text)
     return {token.text.lower() for token in doc if token.is_alpha and not token.is_stop}
 

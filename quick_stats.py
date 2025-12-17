@@ -1,7 +1,7 @@
 """
 Quick Statistics Analyzer for APUOPE-RE Test Results
 
-Analyzes fine_tuned_results.json and generates comprehensive statistics.
+Analyzes hybrid_results.json and generates comprehensive statistics.
 
 Usage:
     python quick_stats.py [--output stats_report.txt]
@@ -19,7 +19,7 @@ if sys.platform == 'win32':
     sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
 
 
-def load_results(filename: str = "fine_tuned_results.json") -> List[Dict]:
+def load_results(filename: str = "hybrid_results.json") -> List[Dict]:
     """Load test results from JSON file."""
     try:
         with open(filename, 'r', encoding='utf-8') as f:
@@ -361,8 +361,8 @@ def main():
     import argparse
     
     parser = argparse.ArgumentParser(description='Analyze APUOPE-RE test results')
-    parser.add_argument('--input', type=str, default='fine_tuned_results.json',
-                        help='Input results file (default: fine_tuned_results.json)')
+    parser.add_argument('--input', type=str, default='hybrid_results.json',
+                        help='Input results file (default: hybrid_results.json)')
     parser.add_argument('--output', type=str, default=None,
                         help='Save report to file (optional)')
     parser.add_argument('--quality', action='store_true',
